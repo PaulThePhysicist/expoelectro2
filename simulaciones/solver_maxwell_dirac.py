@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-solver_hito01_maxwell.py
+solver_maxwell_dirac.py
 ========================
-Suite numerica de Electrodinamica Computacional para el Hito 01:
+Suite numerica de Electrodinamica Computacional para el Proyecto Semestral:
 Colapso del volumen (h -> 0) y formulacion singular de Dirac en grafeno 2D.
 
 Implementa dos metodos numericos independientes en Python (NumPy/SciPy):
@@ -52,7 +52,7 @@ BRICK = "#B02A24"
 GOLD = "#B36B00"
 
 # ------------------------------------------------------------------------------
-# 2. Constantes fundamentales (SI) y parametros fisicos del Hito 01
+# 2. Constantes fundamentales (SI) y parametros fisicos del modelo laminar
 # ------------------------------------------------------------------------------
 C0 = 2.99792458e8
 MU0 = 4.0e-7 * np.pi
@@ -638,7 +638,7 @@ def main() -> None:
     script_dir = Path(__file__).resolve().parent
     fig_dir = script_dir / "figuras" if (script_dir / "figuras").is_dir() else script_dir.parent / "figuras"
     fig_dir.mkdir(parents=True, exist_ok=True)
-    fig_path = fig_dir / "simulacion_hito01_colapso_dirac.png"
+    fig_path = fig_dir / "simulacion_colapso_dirac.png"
     plt.savefig(fig_path, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
@@ -681,7 +681,7 @@ def main() -> None:
         "p_joule_sup_W_m2": res_gr_ref["p_joule_num"],
     }
 
-    json_path = script_dir / "simulacion_hito01_results.json"
+    json_path = script_dir / "simulacion_resultados.json"
     json_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
     print("FIGURA GENERADA:", fig_path)
